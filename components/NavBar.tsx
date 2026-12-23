@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Language } from "@/types";
 import LanguageSelector from "./LanguageSelector";
+import { getScreenshotsCopy } from "@/utils/screenshotsCopy";
 
 interface NavBarProps {
   lang: Language;
@@ -131,6 +132,12 @@ export default function NavBar({ lang, configCompleted }: NavBarProps) {
             {item.label[lang]}
           </Link>
         ))}
+        <Link
+          href={`/${lang}/screenshots`}
+          className="hidden sm:inline-block px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 rounded-xl transition-all"
+        >
+          {getScreenshotsCopy(lang).navLabel}
+        </Link>
         <LanguageSelector currentLang={lang} onLanguageChange={changeLanguage} />
       </div>
     </nav>

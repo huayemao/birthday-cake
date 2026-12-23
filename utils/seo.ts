@@ -43,22 +43,17 @@ export const OG_LOCALE_MAP: Record<Language, string> = {
   ur: "ur_PK",
 };
 
-/** 已生成本地截图文件的语言集合，未生成截图的新语言自动回退到 en 防止 404 */
-const SCREENSHOT_AVAILABLE_LANGS = new Set<Language>([
-  "en",
-  "zh",
-  "zh-Hant",
-  "ja",
-  "fr",
-  "ar",
-  "ko",
-  "es",
-  "pt",
-  "de",
-  "it",
-  "ru",
-  "vi",
-]);
+/** 已生成本地截图文件的语言集合（覆盖全部支持语言），未匹配时回退到 en 防止 404 */
+const SCREENSHOT_AVAILABLE_LANGS = new Set<Language>(languages);
+
+export const ALL_SCREENSHOT_VIEWS: ScreenshotView[] = [
+  "home",
+  "configure",
+  "stage",
+  "celebrate",
+  "guide",
+  "about",
+];
 
 export function getScreenshotPath(
   lang: Language,

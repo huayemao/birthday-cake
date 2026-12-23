@@ -6,16 +6,25 @@ import { getTranslation } from "@/i18n";
 import Link from "next/link";
 import LanguageSelector from "./LanguageSelector";
 import Footer from "./Footer";
+import { getScreenshotsCopy } from "@/utils/screenshotsCopy";
 
 interface PageLayoutProps {
   lang: Language;
   title: string;
   children: ReactNode;
   currentPath: string;
+  maxWidthClass?: string;
 }
 
-export default function PageLayout({ lang, title, children, currentPath }: PageLayoutProps) {
+export default function PageLayout({
+  lang,
+  title,
+  children,
+  currentPath,
+  maxWidthClass = "max-w-4xl",
+}: PageLayoutProps) {
   const t = getTranslation(lang);
+  const screenshotsNavLabel = getScreenshotsCopy(lang).navLabel;
 
   const handleLanguageChange = (newLang: Language) => {
     window.location.href = `/${newLang}${currentPath}`;
@@ -60,6 +69,12 @@ export default function PageLayout({ lang, title, children, currentPath }: PageL
           >
             {t.blogTitle || "Blog"}
           </Link>
+          <Link
+            href={`/${lang}/screenshots`}
+            className="px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition-all"
+          >
+            {screenshotsNavLabel}
+          </Link>
         </div>
 
         <div className="glass-panel p-1.5 rounded-2xl shadow-xl dark:bg-slate-900/50">
@@ -68,7 +83,7 @@ export default function PageLayout({ lang, title, children, currentPath }: PageL
       </header>
 
       {/* 主要内容 */}
-      <main className="flex-1 container mx-auto px-4 py-8 max-w-4xl">
+      <main className={`flex-1 container mx-auto px-4 py-8 ${maxWidthClass}`}>
         <article className="rounded-3xl p-8 px-4 md:p-12 shadow-2xl">
           <h1 className="text-4xl md:text-5xl font-serif font-black text-white mb-8 text-center">
             {title}
