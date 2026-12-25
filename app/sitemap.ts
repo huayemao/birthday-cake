@@ -19,6 +19,7 @@ const staticPages: Array<{
 }> = [
   { path: "", priority: 1.0, views: ["home", "stage", "celebrate"] },
   { path: "configure", priority: 0.9, views: ["configure"] },
+  { path: "pet", priority: 0.9, views: ["configure", "home", "celebrate"] },
   {
     path: "screenshots",
     priority: 0.85,

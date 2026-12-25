@@ -93,6 +93,7 @@ export interface AppState {
   isBlowing: boolean;
   blowingProgress: number; // 吹气进度百分比 (0-100)
   customCakes: Record<string, string>; // ID to DataURL
+  portraitPhoto?: string; // 叠加在任意蛋糕上的头像照片（如宠物大头照）
   userName: string; // 用户姓名
   customMessage: string; // 自定义祝福语
   giverName: string; // 赠送人姓名

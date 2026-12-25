@@ -1139,6 +1139,7 @@ function buildCustomPhotoCake(
 export function buildCakeAssembly(options: {
   cakeId: string;
   customImage?: string;
+  portraitPhoto?: string;
   userName?: string;
   customMessage?: string;
   giverName?: string;
@@ -1184,6 +1185,51 @@ export function buildCakeAssembly(options: {
   }
 
   root.add(built.group);
+
+  // 若叠加了头像照片（如宠物大头照），保留用户当前所选蛋糕本体，
+  // 并以金色立牌相框叠加在蛋糕正面中上方（不覆盖蛋糕材质、不遮挡祝福卡片）
+  if (options.portraitPhoto && !options.cakeId.startsWith('custom-')) {
+    const loader = new THREE.TextureLoader();
+    const photoTex = loader.load(options.portraitPhoto);
+    photoTex.colorSpace = THREE.SRGBColorSpace;
+
+    const frameGroup = new THREE.Group();
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0xf0c965,
+      roughness: 0.28,
+      metalness: 0.55,
+    });
+    const backMat = new THREE.MeshStandardMaterial({
+      color: 0xfbf4ee,
+      roughness: 0.55,
+      metalness: 0.05,
+    });
+
+    const frameSize = 0.82;
+    const frameBody = new THREE.Mesh(
+      new THREE.BoxGeometry(frameSize + 0.1, frameSize + 0.1, 0.042),
+      [frameMat, frameMat, frameMat, frameMat, backMat, frameMat]
+    );
+    frameBody.castShadow = true;
+    frameGroup.add(frameBody);
+
+    const photoPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(frameSize, frameSize),
+      new THREE.MeshStandardMaterial({
+        map: photoTex,
+        roughness: 0.85,
+        metalness: 0.0,
+        envMapIntensity: 0.1,
+      })
+    );
+    photoPlane.position.z = 0.023;
+    frameGroup.add(photoPlane);
+
+    const frameY = Math.max(boardTopY + 1.02, built.candleSurfaceY - 0.12);
+    frameGroup.position.set(0, frameY, bottomRadius + 0.05);
+    frameGroup.rotation.x = -0.14;
+    root.add(frameGroup);
+  }
 
   const updatePlaque = (nextContent: PlaqueContentOptions) => {
     const handle = built.plaqueHandle;

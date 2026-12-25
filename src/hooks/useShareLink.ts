@@ -13,6 +13,7 @@ export interface SharePayload {
   candleCount: number;
   digits: string;
   customCakes?: Record<string, string>;
+  portraitPhoto?: string;
   userName: string;
   customMessage: string;
   giverName: string;
@@ -63,6 +64,7 @@ export const useShareLink = () => {
     candleCount,
     digits,
     customCakes,
+    portraitPhoto,
     userName,
     customMessage,
     giverName,
@@ -99,6 +101,7 @@ export const useShareLink = () => {
         candleCount,
         digits,
         ...(activeCustomCakes ? { customCakes: activeCustomCakes } : {}),
+        ...(portraitPhoto ? { portraitPhoto } : {}),
         userName,
         customMessage,
         giverName,
@@ -122,6 +125,7 @@ export const useShareLink = () => {
   candleCount,
   digits,
   customCakes,
+  portraitPhoto,
   userName,
   customMessage,
   giverName,

@@ -11,6 +11,7 @@ import { detectWebGLSupport } from "@/utils/webglSupport";
 import { renderCake3DThumbnails } from "@/utils/cakeThumbnailRenderer";
 import { birthdayAudio, MusicStyle } from "@/utils/birthdayAudio";
 import { useShareLink } from "@/src/hooks/useShareLink";
+import { getPetBirthdayCopy } from "@/utils/petBirthdayCopy";
 import CakeScene from "./CakeScene";
 import BlowCalibrationCard from "./BlowCalibrationCard";
 import ShareModal from "./ShareModal";
@@ -101,6 +102,7 @@ export const ConfigurePage: React.FC<ConfigurePageProps> = ({ initialLang }) => 
     isBlowing,
     blowingProgress,
     customCakes,
+    portraitPhoto,
     userName,
     customMessage,
     giverName,
@@ -135,6 +137,7 @@ export const ConfigurePage: React.FC<ConfigurePageProps> = ({ initialLang }) => 
     isBlowing,
     blowingProgress,
     customCakes,
+    portraitPhoto,
     userName,
     customMessage,
     giverName,
@@ -502,6 +505,27 @@ export const ConfigurePage: React.FC<ConfigurePageProps> = ({ initialLang }) => 
                     })}
                   </div>
                 </div>
+
+                {/* 宠物生日专区入口 */}
+                <Link
+                  href={`/${lang}/pet`}
+                  className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-white/10 hover:border-pink-400/50 transition-all group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-2xl shrink-0" aria-hidden="true">🐾</span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-pink-200 truncate">
+                        {getPetBirthdayCopy(lang).configureLinkLabel}
+                      </p>
+                      <p className="text-[11px] text-slate-400 truncate">
+                        {getPetBirthdayCopy(lang).configureLinkHint}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-pink-400 group-hover:translate-x-0.5 transition-transform shrink-0">
+                    {isRTL ? "←" : "→"}
+                  </span>
+                </Link>
               </div>
             )}
 

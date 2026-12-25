@@ -39,6 +39,7 @@ const defaultState = (): AppState => ({
   isBlowing: false,
   blowingProgress: 0,
   customCakes: {},
+  portraitPhoto: undefined,
   userName: '',
   customMessage: '',
   giverName: '',

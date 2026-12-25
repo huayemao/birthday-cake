@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Language } from "@/types";
 import { getTranslation } from "@/i18n";
 import { getScreenshotsCopy } from "@/utils/screenshotsCopy";
+import { getPetBirthdayCopy } from "@/utils/petBirthdayCopy";
 
 interface FooterProps {
   lang: Language;
@@ -12,6 +13,7 @@ interface FooterProps {
 export default function Footer({ lang }: FooterProps) {
   const t = getTranslation(lang);
   const screenshotsLabel = getScreenshotsCopy(lang).navLabel;
+  const petLabel = getPetBirthdayCopy(lang).navLabel;
 
   return (
     <footer className="py-8 text-center text-sm border-t border-slate-800 space-y-3">
@@ -21,6 +23,9 @@ export default function Footer({ lang }: FooterProps) {
       >
         <Link href={`/${lang}`} className="hover:text-pink-400 transition-colors">
           {t.backToHome || "Home"}
+        </Link>
+        <Link href={`/${lang}/pet`} className="hover:text-pink-400 transition-colors">
+          {petLabel}
         </Link>
         <Link href={`/${lang}/screenshots`} className="hover:text-pink-400 transition-colors">
           {screenshotsLabel}

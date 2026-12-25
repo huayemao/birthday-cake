@@ -15,6 +15,7 @@ import FloatingScenePill from "./FloatingScenePill";
 export interface CakeScene3DProps {
   cakeId: string;
   customImage?: string;
+  portraitPhoto?: string;
   candleType: CandleType;
   candleCount: number;
   digits: string;
@@ -41,6 +42,7 @@ export interface CakeScene3DProps {
 const CakeScene3D: React.FC<CakeScene3DProps> = ({
   cakeId,
   customImage,
+  portraitPhoto,
   candleType,
   candleCount,
   digits,
@@ -431,6 +433,7 @@ const CakeScene3D: React.FC<CakeScene3DProps> = ({
     const builtCake = buildCakeAssembly({
       cakeId,
       customImage,
+      portraitPhoto,
       userName: pt.userName,
       customMessage: pt.customMessage,
       giverName: pt.giverName,
@@ -458,7 +461,7 @@ const CakeScene3D: React.FC<CakeScene3DProps> = ({
     if (candleLightRef.current) {
       candleLightRef.current.position.y = builtCandles.flameCenterY + 0.22;
     }
-  }, [cakeId, customImage, candleType, candleCount, digits, tier]);
+  }, [cakeId, customImage, portraitPhoto, candleType, candleCount, digits, tier]);
 
   // 2b. 实时原地刷新蛋糕祝福卡片上的 Name / Message / From 及卡片风格（零闪烁、不重建蛋糕）
   useEffect(() => {

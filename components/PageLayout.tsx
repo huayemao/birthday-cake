@@ -7,6 +7,7 @@ import Link from "next/link";
 import LanguageSelector from "./LanguageSelector";
 import Footer from "./Footer";
 import { getScreenshotsCopy } from "@/utils/screenshotsCopy";
+import { getPetBirthdayCopy } from "@/utils/petBirthdayCopy";
 
 interface PageLayoutProps {
   lang: Language;
@@ -25,6 +26,7 @@ export default function PageLayout({
 }: PageLayoutProps) {
   const t = getTranslation(lang);
   const screenshotsNavLabel = getScreenshotsCopy(lang).navLabel;
+  const petNavLabel = getPetBirthdayCopy(lang).navLabel;
 
   const handleLanguageChange = (newLang: Language) => {
     window.location.href = `/${newLang}${currentPath}`;
@@ -68,6 +70,12 @@ export default function PageLayout({
             className="px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition-all"
           >
             {t.blogTitle || "Blog"}
+          </Link>
+          <Link
+            href={`/${lang}/pet`}
+            className="hidden sm:inline-block px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-xl transition-all"
+          >
+            {petNavLabel}
           </Link>
           <Link
             href={`/${lang}/screenshots`}

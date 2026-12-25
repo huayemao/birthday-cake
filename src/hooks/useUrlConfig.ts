@@ -78,6 +78,9 @@ export const useUrlConfig = () => {
           if (parsed.customCakes && typeof parsed.customCakes === "object") {
             updates.customCakes = parsed.customCakes as Record<string, string>;
           }
+          if (typeof parsed.portraitPhoto === "string" && parsed.portraitPhoto.startsWith("data:image/")) {
+            updates.portraitPhoto = parsed.portraitPhoto;
+          }
           if (typeof parsed.userName === "string") {
             updates.userName = parsed.userName;
           }

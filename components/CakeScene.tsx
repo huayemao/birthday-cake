@@ -472,6 +472,7 @@ const CakeScene: React.FC<CakeSceneProps> = ({
                     ? state.customCakes[state.selectedCakeId]
                     : undefined
                 }
+                portraitPhoto={state.portraitPhoto}
                 candleType={state.candleType}
                 candleCount={state.candleCount}
                 digits={state.digits}
